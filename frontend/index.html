@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Portfolio Hub</title>
+  <meta name="description" content="Senior Cloud Engineer & AWS Architect Portfolio — Projects, Skills, and Cloud Engineering Journey" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Devicons (tech logos) -->
+  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" rel="stylesheet" />
+  <!-- Main CSS -->
+  <link href="/css/main.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-mesh"></div>
+<div class="particles" id="particles"></div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner-ring"></div>
+  <p style="color:var(--text-muted);font-size:0.85rem;font-family:var(--font-mono)">Loading portfolio...</p>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container-xl">
+    <a class="navbar-brand nav-brand" href="#home">
+      <i class="fas fa-cloud me-2"></i>Cloud Portfolio Hub
+    </a>
+
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <i class="fas fa-moon" id="themeIconMobile"></i>
+      </button>
+      <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        style="background:var(--bg-glass);width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;border:1px solid var(--border-glass)!important;">
+        <i class="fas fa-bars" style="color:var(--text-secondary)"></i>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#links">Project Links</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-2">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <i class="fas fa-moon" id="themeIconDesktop"></i>
+        </button>
+        <a href="/admin/login" class="btn-ghost" style="padding:0.45rem 1rem;font-size:0.82rem;">
+          <i class="fas fa-lock me-2"></i>Admin
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO / HOME
+════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="container-xl">
+    <div class="row align-items-center gy-5">
+      <!-- Text -->
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Available for Cloud Projects
+        </div>
+
+        <h1 class="hero-name">
+          Hi, I'm<br>
+          <span class="gradient-text" id="heroName">Cloud Engineer</span>
+        </h1>
+
+        <p class="hero-title">
+          <span id="typewriterText"></span><span class="cursor"></span>
+        </p>
+
+        <p class="hero-bio" id="heroBio">
+          Passionate cloud engineer specializing in AWS architecture, DevOps automation,
+          and building scalable, cost-optimized cloud solutions. Transforming infrastructure
+          with code, containers, and cloud-native services.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" id="resumeBtn" class="btn-primary-custom" download>
+            <i class="fas fa-download"></i> Download Resume
+          </a>
+          <a href="#" id="githubBtn" class="btn-ghost" target="_blank">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="#" id="linkedinBtn" class="btn-icon" target="_blank" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="col-lg-6 text-center">
+        <div class="profile-photo-wrapper d-inline-block">
+          <div class="profile-photo-ring"></div>
+          <img src="/images/default-profile.svg" alt="Profile Photo" class="profile-photo" id="profilePhoto"
+               onerror="this.src='/images/default-profile.svg'" />
+          <div class="profile-stats glass-card" id="profileStats" style="position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);display:flex;gap:1px;border-radius:100px;padding:0;">
+            <div class="stat-pill">
+              <strong id="statsYears">5+</strong>Years
+            </div>
+            <div class="stat-pill">
+              <strong id="statsProjects">20+</strong>Projects
+            </div>
+            <div class="stat-pill">
+              <strong id="statsCerts">6+</strong>Certs
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;animation:fade-in 2s ease 2s both;">
+    <div style="color:var(--text-muted);font-size:0.75rem;font-family:var(--font-mono);margin-bottom:0.5rem;">scroll</div>
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom,var(--accent-blue),transparent);margin:0 auto;animation:pulse-dot 2s infinite;"></div>
+  </div>
+</section>
+
+<hr class="gradient-divider" />
+
+<!-- ══════════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <div class="container-xl">
+    <div class="section-header animate-on-scroll">
+      <span class="section-eyebrow">Expertise</span>
+      <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
+      <p class="section-subtitle">Cloud platforms, DevOps tools, and programming languages I work with every day.</p>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="row g-3 stagger" id="skillsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="skillsEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">🔧</div>
+      <div class="empty-title">No skills found</div>
+      <div class="empty-desc">Try a different search or category filter.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="gradient-divider" />
+
+<!-- ══════════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════════════ -->
+<section class="section" id="projects">
+  <div class="container-xl">
+    <div class="section-header animate-on-scroll">
+      <span class="section-eyebrow">Portfolio</span>
+      <h2 class="section-title">Cloud <span class="text-gradient">Projects</span></h2>
+      <p class="section-subtitle">Real-world cloud engineering projects built with AWS services and modern DevOps practices.</p>
+    </div>
+
+    <!-- Search + Filter -->
+    <div class="animate-on-scroll mb-4">
+      <div class="search-wrap">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="projectSearch" placeholder="Search projects..." oninput="filterProjects()" />
+      </div>
+      <div class="text-center" id="projectStatusFilters">
+        <span class="category-pill active" onclick="filterProjectStatus('All',this)">All</span>
+        <span class="category-pill" onclick="filterProjectStatus('Completed',this)">Completed</span>
+        <span class="category-pill" onclick="filterProjectStatus('In Progress',this)">In Progress</span>
+        <span class="category-pill" onclick="filterProjectStatus('Planned',this)">Planned</span>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="row g-4 stagger" id="projectsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="projectsEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">🚀</div>
+      <div class="empty-title">No projects found</div>
+      <div class="empty-desc">No projects match your search. Try different keywords.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="gradient-divider" />
+
+<!-- ══════════════════════════════════════════════
+     VIDEOS
+════════════════════════════════════════════════ -->
+<section class="section" id="videos">
+  <div class="container-xl">
+    <div class="section-header animate-on-scroll">
+      <span class="section-eyebrow">Content</span>
+      <h2 class="section-title">Demo <span class="text-gradient">Videos</span></h2>
+      <p class="section-subtitle">Short demo videos showcasing my cloud projects and architecture walkthroughs.</p>
+    </div>
+
+    <!-- Filter -->
+    <div class="text-center mb-4 animate-on-scroll" id="videoCategoryFilters">
+      <span class="category-pill active" onclick="filterVideoCategory('All',this)">All</span>
+      <span class="category-pill" onclick="filterVideoCategory('Tutorial',this)">Tutorial</span>
+      <span class="category-pill" onclick="filterVideoCategory('Demo',this)">Demo</span>
+      <span class="category-pill" onclick="filterVideoCategory('Architecture',this)">Architecture</span>
+      <span class="category-pill" onclick="filterVideoCategory('AWS',this)">AWS</span>
+    </div>
+
+    <!-- Videos Grid -->
+    <div class="row g-4 stagger" id="videosGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="videosEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">🎬</div>
+      <div class="empty-title">No videos yet</div>
+      <div class="empty-desc">Demo videos will appear here once added.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="gradient-divider" />
+
+<!-- ══════════════════════════════════════════════
+     PROJECT LINKS
+════════════════════════════════════════════════ -->
+<section class="section" id="links">
+  <div class="container-xl">
+    <div class="section-header animate-on-scroll">
+      <span class="section-eyebrow">Open Source</span>
+      <h2 class="section-title">Project <span class="text-gradient">Links</span></h2>
+      <p class="section-subtitle">All projects with their GitHub repositories and live demos in one place.</p>
+    </div>
+
+    <!-- Links Grid -->
+    <div class="row g-3 stagger" id="linksGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="linksEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">🔗</div>
+      <div class="empty-title">No projects yet</div>
+      <div class="empty-desc">Project links will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container-xl">
+    <div class="row align-items-center gy-3">
+      <div class="col-md-4">
+        <div class="footer-brand"><i class="fas fa-cloud me-2"></i>Cloud Portfolio Hub</div>
+      </div>
+      <div class="col-md-4 text-center">
+        <p class="footer-copy mb-0">Built with Node.js · Express · MySQL · AWS S3</p>
+      </div>
+      <div class="col-md-4 d-flex justify-content-md-end justify-content-center">
+        <div class="social-links">
+          <a href="#" id="footerGithub" class="btn-icon" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" id="footerLinkedin" class="btn-icon" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" id="footerTwitter" class="btn-icon" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" id="footerYoutube" class="btn-icon" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     VIDEO MODAL
+════════════════════════════════════════════════ -->
+<div class="modal fade video-modal" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="videoModalTitle">Video</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="video-player-wrap">
+          <video id="videoModalPlayer" controls controlsList="nodownload" style="background:#000;border-radius:0 0 var(--radius-lg) var(--radius-lg);">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="p-3">
+          <p id="videoModalDesc" class="mb-0" style="font-size:0.875rem;color:var(--text-secondary)"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Main JS -->
+<script src="/js/main.js"></script>
+
+</body>
+</html>

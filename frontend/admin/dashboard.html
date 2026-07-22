@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Cloud Portfolio Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" rel="stylesheet" />
+  <link href="/css/main.css" rel="stylesheet" />
+  <link href="/css/admin.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" data-action="toggle-sidebar"></div>
+
+<!-- ══════════════════════════════
+     SIDEBAR
+════════════════════════════════ -->
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon"><i class="fas fa-cloud"></i></div>
+    <div>
+      <div class="sidebar-logo-text">Cloud Portfolio</div>
+      <div class="sidebar-logo-sub">Admin Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Overview</div>
+    <a class="sidebar-nav-item active" href="#" data-action="show-section" data-section="dashboard">
+      <i class="fas fa-th-large"></i> Dashboard
+    </a>
+
+    <div class="sidebar-section-label">Portfolio</div>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="profile">
+      <i class="fas fa-user-circle"></i> Profile
+    </a>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="skills">
+      <i class="fas fa-code"></i> Skills
+    </a>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="projects">
+      <i class="fas fa-rocket"></i> Projects
+    </a>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="videos">
+      <i class="fas fa-video"></i> Videos
+    </a>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="certificates">
+      <i class="fas fa-certificate"></i> Certificates
+    </a>
+
+    <div class="sidebar-section-label">Account</div>
+    <a class="sidebar-nav-item" href="#" data-action="show-section" data-section="settings">
+      <i class="fas fa-cog"></i> Settings
+    </a>
+    <a class="sidebar-nav-item" href="/" target="_blank">
+      <i class="fas fa-external-link-alt"></i> View Portfolio
+    </a>
+    <a class="sidebar-nav-item" href="#" data-action="logout" style="color:#f87171">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </nav>
+</aside>
+
+<!-- ══════════════════════════════
+     MAIN AREA
+════════════════════════════════ -->
+<main class="admin-main" id="adminMain">
+
+  <!-- Topbar -->
+  <div class="admin-topbar">
+    <button class="topbar-toggle" data-action="toggle-sidebar"><i class="fas fa-bars"></i></button>
+    <div class="topbar-breadcrumb">
+      <span>Admin</span>
+      <i class="fas fa-chevron-right" style="font-size:0.65rem;opacity:0.5"></i>
+      <span class="current" id="breadcrumbCurrent">Dashboard</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-action="toggle-theme" title="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <div class="topbar-user">
+        <div class="topbar-user-avatar" id="userAvatar">A</div>
+        <span class="topbar-user-name" id="userName">Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-content">
+
+    <!-- ── DASHBOARD ─────────────────────────────── -->
+    <div id="sec-dashboard" class="admin-section">
+      <div class="section-header-row">
+        <h2><i class="fas fa-th-large me-2 text-gradient"></i>Dashboard</h2>
+        <span style="font-size:0.8rem;color:var(--text-muted);font-family:var(--font-mono)" id="dashGreeting"></span>
+      </div>
+
+      <div class="dashboard-grid" id="dashStats">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon stat-blue"><i class="fas fa-code"></i></div>
+          <div class="dash-stat-number" id="ds-skills">0</div>
+          <div class="dash-stat-label">Skills</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon stat-purple"><i class="fas fa-rocket"></i></div>
+          <div class="dash-stat-number" id="ds-projects">0</div>
+          <div class="dash-stat-label">Projects</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon stat-green"><i class="fas fa-video"></i></div>
+          <div class="dash-stat-number" id="ds-videos">0</div>
+          <div class="dash-stat-label">Videos</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon stat-orange"><i class="fas fa-certificate"></i></div>
+          <div class="dash-stat-number" id="ds-certs">0</div>
+          <div class="dash-stat-label">Certificates</div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="admin-form-card mt-2">
+        <h6 class="mb-3" style="font-weight:700">Quick Actions</h6>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn-ghost" data-action="quick-add" data-section="skills" data-modal="skill">
+            <i class="fas fa-plus me-2"></i>Add Skill
+          </button>
+          <button class="btn-ghost" data-action="quick-add" data-section="projects" data-modal="project">
+            <i class="fas fa-plus me-2"></i>Add Project
+          </button>
+          <button class="btn-ghost" data-action="quick-add" data-section="videos" data-modal="video">
+            <i class="fas fa-plus me-2"></i>Upload Video
+          </button>
+          <button class="btn-ghost" data-action="show-section" data-section="profile">
+            <i class="fas fa-user-edit me-2"></i>Edit Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ─────────────────────────────── -->
+    <div id="sec-profile" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-user-circle me-2 text-gradient"></i>Profile</h2>
+        <button class="btn-primary-custom" data-action="save-profile">
+          <i class="fas fa-save me-2"></i>Save Changes
+        </button>
+      </div>
+
+      <div class="row g-3">
+        <!-- Photo & Resume -->
+        <div class="col-lg-4">
+          <div class="admin-form-card h-100">
+            <h6 style="font-weight:700;margin-bottom:1.25rem">Profile Photo</h6>
+            <div class="text-center mb-3">
+              <img id="profilePhotoPreview" src="/images/default-profile.svg" alt="Profile"
+                style="width:120px;height:120px;border-radius:var(--radius-md);object-fit:cover;border:2px solid var(--border-glow)" />
+            </div>
+            <div class="file-drop-zone" id="photoDropZone">
+              <input type="file" id="photoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
+              <div class="file-drop-icon"><i class="fas fa-camera"></i></div>
+              <div class="file-drop-text">Click or drag to upload photo</div>
+              <div class="file-drop-hint">JPG, PNG, WebP · Max 10MB</div>
+            </div>
+
+            <hr style="border-color:var(--border-glass);margin:1.5rem 0" />
+
+            <h6 style="font-weight:700;margin-bottom:1.25rem">Resume</h6>
+            <div id="resumeCurrentWrap" style="display:none;margin-bottom:1rem">
+              <a id="resumeCurrentLink" href="#" target="_blank" class="btn-ghost" style="font-size:0.8rem;padding:0.4rem 0.75rem">
+                <i class="fas fa-file-pdf me-2"></i>View Current Resume
+              </a>
+            </div>
+            <div class="file-drop-zone">
+              <input type="file" id="resumeFile" accept=".pdf" onchange="handleResumeUpload(event)" />
+              <div class="file-drop-icon"><i class="fas fa-file-pdf"></i></div>
+              <div class="file-drop-text">Upload Resume PDF</div>
+              <div class="file-drop-hint">PDF only · Max 10MB</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Form -->
+        <div class="col-lg-8">
+          <div class="admin-form-card">
+            <h6 style="font-weight:700;margin-bottom:1.25rem">Personal Info</h6>
+            <div class="row g-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control-custom" id="pf-name" placeholder="Your Name" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Title / Role</label>
+                <input type="text" class="form-control-custom" id="pf-title" placeholder="Senior Cloud Engineer" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control-custom" id="pf-email" placeholder="you@example.com" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control-custom" id="pf-location" placeholder="San Francisco, CA" />
+              </div>
+              <div class="col-12 form-group">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control-custom" id="pf-bio" rows="4" placeholder="Short bio / introduction..."></textarea>
+              </div>
+            </div>
+
+            <h6 style="font-weight:700;margin:1.5rem 0 1rem">Social Links</h6>
+            <div class="row g-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label"><i class="fab fa-github me-2"></i>GitHub URL</label>
+                <input type="url" class="form-control-custom" id="pf-github" placeholder="https://github.com/username" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label"><i class="fab fa-linkedin me-2"></i>LinkedIn URL</label>
+                <input type="url" class="form-control-custom" id="pf-linkedin" placeholder="https://linkedin.com/in/username" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label"><i class="fab fa-twitter me-2"></i>Twitter URL</label>
+                <input type="url" class="form-control-custom" id="pf-twitter" placeholder="https://twitter.com/username" />
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label"><i class="fab fa-youtube me-2"></i>YouTube URL</label>
+                <input type="url" class="form-control-custom" id="pf-youtube" placeholder="https://youtube.com/@channel" />
+              </div>
+            </div>
+
+            <h6 style="font-weight:700;margin:1.5rem 0 1rem">Stats</h6>
+            <div class="row g-3">
+              <div class="col-4 form-group">
+                <label class="form-label">Years Exp.</label>
+                <input type="number" class="form-control-custom" id="pf-years" placeholder="5" min="0" max="50" />
+              </div>
+              <div class="col-4 form-group">
+                <label class="form-label">Projects</label>
+                <input type="number" class="form-control-custom" id="pf-projects-count" placeholder="20" min="0" />
+              </div>
+              <div class="col-4 form-group">
+                <label class="form-label">Certifications</label>
+                <input type="number" class="form-control-custom" id="pf-certs-count" placeholder="6" min="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SKILLS ─────────────────────────────── -->
+    <div id="sec-skills" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-code me-2 text-gradient"></i>Skills</h2>
+        <button class="btn-primary-custom" data-action="open-skill-modal">
+          <i class="fas fa-plus me-2"></i>Add Skill
+        </button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Skill</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="skillsTableBody">
+            <tr><td colspan="5" class="text-center py-4" style="color:var(--text-muted)"><span class="spinner-border spinner-border-sm me-2"></span>Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS ─────────────────────────────── -->
+    <div id="sec-projects" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-rocket me-2 text-gradient"></i>Projects</h2>
+        <button class="btn-primary-custom" data-action="open-project-modal">
+          <i class="fas fa-plus me-2"></i>Add Project
+        </button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Thumbnail</th>
+              <th>Title</th>
+              <th>Technologies</th>
+              <th>Status</th>
+              <th>GitHub</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projectsTableBody">
+            <tr><td colspan="6" class="text-center py-4" style="color:var(--text-muted)"><span class="spinner-border spinner-border-sm me-2"></span>Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── VIDEOS ─────────────────────────────── -->
+    <div id="sec-videos" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-video me-2 text-gradient"></i>Videos</h2>
+        <button class="btn-primary-custom" data-action="open-video-modal">
+          <i class="fas fa-plus me-2"></i>Add Video
+        </button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Thumbnail</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="videosTableBody">
+            <tr><td colspan="6" class="text-center py-4" style="color:var(--text-muted)"><span class="spinner-border spinner-border-sm me-2"></span>Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── CERTIFICATES ─────────────────────────── -->
+    <div id="sec-certificates" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-certificate me-2 text-gradient"></i>Certificates</h2>
+        <button class="btn-primary-custom" data-action="open-cert-modal">
+          <i class="fas fa-plus me-2"></i>Add Certificate
+        </button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Issuer</th>
+              <th>Issue Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="certsTableBody">
+            <tr><td colspan="4" class="text-center py-4" style="color:var(--text-muted)"><span class="spinner-border spinner-border-sm me-2"></span>Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ─────────────────────────────── -->
+    <div id="sec-settings" class="admin-section" style="display:none">
+      <div class="section-header-row">
+        <h2><i class="fas fa-cog me-2 text-gradient"></i>Settings</h2>
+      </div>
+      <div class="admin-form-card" style="max-width:500px">
+        <h6 style="font-weight:700;margin-bottom:1.25rem">Change Password</h6>
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input type="password" class="form-control-custom" id="currentPwd" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input type="password" class="form-control-custom" id="newPwd" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm New Password</label>
+          <input type="password" class="form-control-custom" id="confirmPwd" />
+        </div>
+        <button class="btn-primary-custom" data-action="change-password">
+          <i class="fas fa-key me-2"></i>Update Password
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</main>
+
+<!-- ════════════════════════════════
+     SKILL MODAL
+════════════════════════════════ -->
+<div class="modal fade admin-modal" id="skillModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="skillModalTitle"><i class="fas fa-code me-2"></i>Add Skill</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <input type="hidden" id="skillId" />
+        <div class="row g-2">
+          <div class="col-md-6 form-group">
+            <label class="form-label">Skill Name *</label>
+            <input type="text" class="form-control-custom" id="sk-name" placeholder="e.g., Amazon EC2" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Category *</label>
+            <select class="form-control-custom" id="sk-category">
+              <option>Programming Languages</option>
+              <option>Frontend</option>
+              <option>Backend</option>
+              <option>Database</option>
+              <option>Cloud Platforms</option>
+              <option>DevOps</option>
+              <option>Containers & Orchestration</option>
+              <option>Infrastructure as Code (IaC)</option>
+              <option>CI/CD</option>
+              <option>Operating Systems</option>
+              <option>Networking</option>
+              <option>Version Control</option>
+              <option>Monitoring & Logging</option>
+              <option>Web Servers</option>
+              <option>API & Authentication</option>
+              <option>Build Tools</option>
+              <option>Testing</option>
+              <option>Tools</option>
+              <option>Scripting</option>
+              <option>Cloud & AWS</option>
+              <option>DevOps & CI/CD</option>
+              <option>Programming</option>
+              <option>Databases</option>
+              <option>Infrastructure</option>
+              <option>Security</option>
+              <option>Monitoring</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Icon Class (Font Awesome / Devicon)</label>
+            <input type="text" class="form-control-custom" id="sk-icon" placeholder="fab fa-aws  or  devicon-docker-plain" />
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem">
+              Preview: <i id="sk-icon-preview" style="font-size:1.5rem;margin-left:0.5rem"></i>
+            </div>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Sort Order</label>
+            <input type="number" class="form-control-custom" id="sk-sort" value="0" min="0" />
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Short Description</label>
+            <textarea class="form-control-custom" id="sk-desc" rows="3" placeholder="Brief description of your expertise..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-primary-custom" data-action="save-skill">
+          <i class="fas fa-save me-2"></i>Save Skill
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PROJECT MODAL
+════════════════════════════════ -->
+<div class="modal fade admin-modal" id="projectModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="projectModalTitle"><i class="fas fa-rocket me-2"></i>Add Project</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <input type="hidden" id="projectId" />
+        <div class="row g-2">
+          <div class="col-12 form-group">
+            <label class="form-label">Project Title *</label>
+            <input type="text" class="form-control-custom" id="proj-title" placeholder="e.g., Serverless ETL Pipeline on AWS" />
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Short Description</label>
+            <input type="text" class="form-control-custom" id="proj-short-desc" placeholder="One-line summary (shown on cards)" maxlength="300" />
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Full Description *</label>
+            <textarea class="form-control-custom" id="proj-desc" rows="4" placeholder="Detailed project description..."></textarea>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Technologies (comma-separated)</label>
+            <input type="text" class="form-control-custom" id="proj-tech" placeholder="Node.js, Python, Docker, Terraform" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">AWS Services (comma-separated)</label>
+            <input type="text" class="form-control-custom" id="proj-aws" placeholder="EC2, S3, Lambda, RDS, CloudWatch" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">GitHub URL</label>
+            <input type="url" class="form-control-custom" id="proj-github" placeholder="https://github.com/..." />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Live Demo URL</label>
+            <input type="url" class="form-control-custom" id="proj-demo" placeholder="https://..." />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control-custom" id="proj-status">
+              <option>Completed</option>
+              <option>In Progress</option>
+              <option>Planned</option>
+              <option>Archived</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Category</label>
+            <input type="text" class="form-control-custom" id="proj-category" placeholder="Cloud / DevOps / Full Stack" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Project Thumbnail</label>
+            <input type="file" class="form-control-custom" id="proj-thumbnail" accept="image/*" />
+            <img id="proj-thumb-preview" src="" style="display:none;margin-top:0.5rem" class="upload-preview" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Demo Video (30–90s)</label>
+            <input type="file" class="form-control-custom" id="proj-video" accept="video/*" />
+          </div>
+          <div class="col-12">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.875rem;color:var(--text-secondary)">
+              <input type="checkbox" id="proj-featured" style="width:16px;height:16px;accent-color:var(--accent-blue)" />
+              Mark as Featured Project
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-primary-custom" data-action="save-project">
+          <i class="fas fa-save me-2"></i>Save Project
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     VIDEO MODAL
+════════════════════════════════ -->
+<div class="modal fade admin-modal" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="videoModalTitle"><i class="fas fa-video me-2"></i>Add Video</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <input type="hidden" id="videoId" />
+        <div class="row g-2">
+          <div class="col-12 form-group">
+            <label class="form-label">Title *</label>
+            <input type="text" class="form-control-custom" id="vid-title" placeholder="Video title" />
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control-custom" id="vid-desc" rows="3" placeholder="What this video demonstrates..."></textarea>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Category</label>
+            <select class="form-control-custom" id="vid-category">
+              <option>Demo</option>
+              <option>Tutorial</option>
+              <option>Architecture</option>
+              <option>DevOps</option>
+              <option>AWS</option>
+              <option>Project Walkthrough</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Duration (e.g., 1:30)</label>
+            <input type="text" class="form-control-custom" id="vid-duration" placeholder="1:30" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Video File (S3 Upload)</label>
+            <input type="file" class="form-control-custom" id="vid-file" accept="video/*" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Thumbnail Image</label>
+            <input type="file" class="form-control-custom" id="vid-thumb" accept="image/*" />
+            <img id="vid-thumb-preview" src="" style="display:none;margin-top:0.5rem" class="upload-preview" />
+          </div>
+          <div class="col-12">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.875rem;color:var(--text-secondary)">
+              <input type="checkbox" id="vid-featured" style="width:16px;height:16px;accent-color:var(--accent-blue)" />
+              Mark as Featured Video
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-primary-custom" data-action="save-video">
+          <i class="fas fa-save me-2"></i>Save Video
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CERTIFICATE MODAL
+════════════════════════════════ -->
+<div class="modal fade admin-modal" id="certModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title"><i class="fas fa-certificate me-2"></i>Add Certificate</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <input type="hidden" id="certId" />
+        <div class="row g-2">
+          <div class="col-12 form-group">
+            <label class="form-label">Certificate Name *</label>
+            <input type="text" class="form-control-custom" id="cert-name" placeholder="AWS Solutions Architect – Associate" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Issuer</label>
+            <input type="text" class="form-control-custom" id="cert-issuer" placeholder="Amazon Web Services" value="Amazon Web Services" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Credential ID</label>
+            <input type="text" class="form-control-custom" id="cert-credential" placeholder="ABC123" />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-control-custom" id="cert-issue" />
+          </div>
+          <div class="col-12 form-group">
+            <label class="form-label">Verify URL</label>
+            <input type="url" class="form-control-custom" id="cert-verify" placeholder="https://aws.amazon.com/verify/..." />
+          </div>
+          <div class="col-md-6 form-group">
+            <label class="form-label">Certificate File (PDF/Image)</label>
+            <input type="file" class="form-control-custom" id="cert-file" accept=".pdf,image/*" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-primary-custom" data-action="save-cert">
+          <i class="fas fa-save me-2"></i>Save Certificate
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal fade admin-modal" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Confirm Delete</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="fas fa-trash-alt" style="font-size:2rem;color:#f87171;margin-bottom:1rem"></i>
+        <p id="deleteConfirmText" style="color:var(--text-secondary);font-size:0.9rem">Are you sure you want to delete this item?</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button class="btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-delete" id="confirmDeleteBtn">
+          <i class="fas fa-trash me-2"></i>Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

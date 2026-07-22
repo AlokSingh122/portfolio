@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225">
+  <defs>
+    <linearGradient id="vbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1832"/>
+      <stop offset="100%" stop-color="#0f1629"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#vbg)"/>
+  <circle cx="200" cy="105" r="32" fill="#a78bfa" opacity="0.25"/>
+  <path d="M 190 90 L 190 122 L 218 106 Z" fill="#a78bfa"/>
+  <text x="200" y="180" font-family="monospace" font-size="11" fill="#64748b" text-anchor="middle">Video Preview</text>
+</svg>

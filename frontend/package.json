@@ -1,0 +1,8 @@
+{
+  "name": "cloud-portfolio-hub-frontend",
+  "version": "1.0.0",
+  "description": "Cloud Portfolio Hub - Frontend Static Files",
+  "scripts": {
+    "serve": "npx serve . -p 8080"
+  }
+}
